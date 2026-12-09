@@ -36,6 +36,9 @@
 [diff]
 	colorMoved = default
 	tool = kitty
+[color "diff"]
+	newMoved = bold "#ff9d00"
+	newMovedAlternative = bold ul "#ff9d00"
 [difftool]
 	prompt = false
 	trustExitCode = true
