@@ -4,6 +4,7 @@
 	co = checkout
 	d = diff
 	dc = diff --cached
+	default-branch = !git for-each-ref --count=1 --format='%(refname:short)' refs/heads/main refs/heads/master
 	dhu = diff ..@{upstream}
 	duh = diff @{upstream}..
 	f = fetch
@@ -12,7 +13,7 @@
 	l = log
 	ll = log --format='format:%Cgreen%h %Cred%cs %<(12,trunc)%Cblue%an %Creset%s %C(yellow)%d'
 	# the format is duplicated, because git does not allow recursive aliases
-	llm = log --format='format:%Cgreen%h %Cred%cs %<(12,trunc)%Cblue%an %Creset%s %C(yellow)%d' master^..
+	llm = !cd -- \"${GIT_PREFIX:-.}\" && git log --format='format:%Cgreen%h %Cred%cs %<(12,trunc)%Cblue%an %Creset%s %C(yellow)%d' $(git default-branch)^..
 	pf = push --force-with-lease --force-if-includes
 	purge = "!f() { git push -d \"$(git config branch.\"$1\".remote)\" \"$1\"; git branch -d \"$1\"; }; f"
 	s = status --short --branch
