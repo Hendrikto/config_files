@@ -2,28 +2,30 @@
 
 [alias]
 	co = checkout
-	current-branch = "!f() { git symbolic-ref --quiet --short HEAD || { echo 'Not on a branch (detached HEAD).' >&2; return 1; }; }; f"
 	d = diff
 	dc = diff --cached
-	default-branch = !git for-each-ref --count=1 --format='%(refname:short)' refs/heads/main refs/heads/master
 	dhu = diff ..@{upstream}
 	duh = diff @{upstream}..
 	f = fetch
 	h = "!f() { git show HEAD~${1:-0} ${@:2}; }; f"
 	it = !git init && git commit --allow-empty --allow-empty-message --date='@0 +0000' --message=''
 	l = log
+	pf = push --force-with-lease --force-if-includes
+	purge = "!f() { git push -d \"$(git config branch.\"$1\".remote)\" \"$1\"; git branch -d \"$1\"; }; f"
+	s = status --short --branch
+
 	ll = log --format='format:%Cgreen%h %Cred%cs %<(12,trunc)%Cblue%an %Creset%s %C(yellow)%d'
 	llm = !cd -- \"${GIT_PREFIX:-.}\" && git ll $(git merge-base HEAD $(git default-branch))^..
 	llr = !cd -- \"${GIT_PREFIX:-.}\" && reference=$(git reference-branch) && base=$(git merge-base HEAD \"${reference}\") && git ll \"${base}^..\"
-	pf = push --force-with-lease --force-if-includes
-	purge = "!f() { git push -d \"$(git config branch.\"$1\".remote)\" \"$1\"; git branch -d \"$1\"; }; f"
+
+	current-branch = "!f() { git symbolic-ref --quiet --short HEAD || { echo 'Not on a branch (detached HEAD).' >&2; return 1; }; }; f"
+	default-branch = !git for-each-ref --count=1 --format='%(refname:short)' refs/heads/main refs/heads/master
 	reference-branch = "!f() { \
 		current=$(git current-branch) || return; \
 		git config --get \"branch.${current}.reference\" && return; \
 		echo \"No reference configured for branch '${current}'. Set it with:\" >&2; \
 		echo '    git set-reference <branch>' >&2; \
 		return 1; }; f"
-	s = status --short --branch
 	set-reference = "!f() { \
 		current=$(git current-branch) || return; \
 		[ $# -eq 1 ] || { echo 'Usage: git set-reference <branch>' >&2; return 1; }; \
