@@ -13,7 +13,7 @@
 	it = !git init && git commit --allow-empty --allow-empty-message --date='@0 +0000' --message=''
 	l = log
 	ll = log --format='format:%Cgreen%h %Cred%cs %<(12,trunc)%Cblue%an %Creset%s %C(yellow)%d'
-	llm = !cd -- \"${GIT_PREFIX:-.}\" && git ll $(git default-branch)^..
+	llm = !cd -- \"${GIT_PREFIX:-.}\" && git ll $(git merge-base HEAD $(git default-branch))^..
 	llr = !cd -- \"${GIT_PREFIX:-.}\" && reference=$(git reference-branch) && base=$(git merge-base HEAD \"${reference}\") && git ll \"${base}^..\"
 	pf = push --force-with-lease --force-if-includes
 	purge = "!f() { git push -d \"$(git config branch.\"$1\".remote)\" \"$1\"; git branch -d \"$1\"; }; f"
